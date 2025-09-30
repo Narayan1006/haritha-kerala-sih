@@ -17,10 +17,16 @@ import {
   Sprout,
   Users,
   WifiOff,
+  LogIn,
+  Target,
 } from 'lucide-react';
 import { ResponsiveContainer, Pie, PieChart as RechartsPieChart, Bar, BarChart, XAxis, YAxis, Tooltip as RechartsTooltip } from 'recharts';
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import Link from 'next/link';
 
 import { useLanguage } from '@/hooks/use-language';
+import { useAuth } from '@/hooks/use-auth';
 import SiteHeader from '@/components/site-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -29,14 +35,12 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Skeleton } from '@/components/ui/skeleton';
 
-
-// Mock Data for Prototyping
-const user = {
-  name: 'Anjali Nair',
-  sustainabilityScore: 82,
-  rank: 3,
-};
+interface UserProfile {
+    name: string;
+    sustainabilityScore: number;
+}
 
 const leaderboard = [
   { rank: 1, name: 'Ravi Kumar', score: 88, avatar: '/placeholder-avatar.png' },
@@ -70,6 +74,80 @@ const analyticsData = {
 
 export default function DashboardPage() {
   const { t } = useLanguage();
+  const { user, loading: authLoading } = useAuth();
+  const [profile, setProfile] = React.useState<UserProfile | null>(null);
+  const [profileLoading, setProfileLoading] = React.useState(true);
+  
+  // Mock rank for now
+  const rank = 3;
+
+  React.useEffect(() => {
+    if (user) {
+      const profileRef = doc(db, "users", user.uid, "profile", "data");
+      const unsubscribe = onSnapshot(profileRef, (docSnap) => {
+        if (docSnap.exists()) {
+          setProfile(docSnap.data() as UserProfile);
+        }
+        setProfileLoading(false);
+      });
+      return () => unsubscribe();
+    } else if (!authLoading) {
+      setProfileLoading(false);
+    }
+  }, [user, authLoading]);
+
+  const isLoading = authLoading || profileLoading;
+
+  if (isLoading) {
+    return (
+        <div className="flex min-h-screen w-full flex-col bg-background/80">
+            <SiteHeader />
+            <main className="flex-1 py-8 md:py-12">
+                <div className="container px-4 md:px-6">
+                    <Skeleton className="h-10 w-1/3 mb-8" />
+                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                        <div className="space-y-8 lg:col-span-1">
+                            <Skeleton className="h-64 w-full" />
+                            <Skeleton className="h-80 w-full" />
+                        </div>
+                        <div className="space-y-8 lg:col-span-2">
+                             <Skeleton className="h-64 w-full" />
+                             <Skeleton className="h-80 w-full" />
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    );
+  }
+
+  if (!user) {
+    return (
+        <div className="flex min-h-screen w-full flex-col bg-background/80">
+            <SiteHeader />
+            <main className="flex-1 py-8 md:py-12">
+                 <div className="container px-4 md:px-6 text-center">
+                    <Card className="mx-auto max-w-md">
+                        <CardHeader>
+                            <CardTitle className="flex items-center justify-center gap-2"><LayoutGrid /> Dashboard</CardTitle>
+                            <CardDescription>You need to be logged in to view your dashboard.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Link href="/register" passHref>
+                                <Button className="w-full">
+                                    <LogIn className="mr-2"/> Login / Register
+                                </Button>
+                            </Link>
+                        </CardContent>
+                    </Card>
+                </div>
+            </main>
+        </div>
+    )
+  }
+
+  const sustainabilityScore = profile?.sustainabilityScore || 0;
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background/80">
@@ -109,7 +187,7 @@ export default function DashboardPage() {
                                 endAngle={-270}
                             />
                             <Pie
-                                data={[{ value: user.sustainabilityScore }]}
+                                data={[{ value: sustainabilityScore }]}
                                 dataKey="value"
                                 cx="50%"
                                 cy="50%"
@@ -118,17 +196,17 @@ export default function DashboardPage() {
                                 fill="hsl(var(--primary))"
                                 stroke="none"
                                 startAngle={90}
-                                endAngle={90 - (user.sustainabilityScore / 100) * 360}
+                                endAngle={90 - (sustainabilityScore / 100) * 360}
                                 cornerRadius={5}
                             />
                         </RechartsPieChart>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                            <span className="text-5xl font-bold text-primary">{user.sustainabilityScore}</span>
+                            <span className="text-5xl font-bold text-primary">{sustainabilityScore}</span>
                             <span className="text-sm text-muted-foreground">/ 100</span>
                         </div>
                     </div>
                      <p className="mt-4 text-center text-muted-foreground">
-                       {t('dashboard.score.rankIntro')} <span className="font-bold text-foreground">#{user.rank}</span> {t('dashboard.score.rankOutro')}
+                       {t('dashboard.score.rankIntro')} <span className="font-bold text-foreground">#{rank}</span> {t('dashboard.score.rankOutro')}
                     </p>
                 </CardContent>
               </Card>
@@ -147,9 +225,9 @@ export default function DashboardPage() {
                           <AvatarFallback>{farmer.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div className="flex-grow">
-                          <p className="font-medium">{farmer.name}</p>
+                          <p className="font-medium">{ (farmer.rank === rank && profile) ? profile.name : farmer.name }</p>
                         </div>
-                        <div className="font-bold text-primary">{farmer.score}</div>
+                        <div className="font-bold text-primary">{ (farmer.rank === rank) ? sustainabilityScore : farmer.score }</div>
                       </li>
                     ))}
                   </ul>
@@ -264,3 +342,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
