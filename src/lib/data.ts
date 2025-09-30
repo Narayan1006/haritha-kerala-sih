@@ -1,4 +1,6 @@
+
 import type { AllContent, Challenge, Event } from "./types";
+import { Timestamp } from "firebase/firestore";
 
 export const content: AllContent = {
   en: {
@@ -109,7 +111,7 @@ needsPlaceholder:
       insightsDescription:
         "ನಿಮ್ಮ ನಿರ್ದಿಷ್ಟ ಅಗತ್ಯಗಳಿಗಾಗಿ ವೈಯಕ್ತಿಕಗೊಳಿಸಿದ, ಸಮರ್ಥನೀಯ ಕೃಷಿ ಸಲಹೆಗಳನ್ನು ಪಡೆಯಿರಿ.",
       challenges: "ಇತ್ತೀಚಿನ ಕೃಷಿ ಸವಾಲುಗಳು",
-      events: "ಮುಂಬರುವ ಸಮುದಾಯ ಕಾರ್ಯಕ್ರಮಗಳು",
+      events: "ಮುಂಬರುವ ಸಮುದDಾಯ ಕಾರ್ಯಕ್ರಮಗಳು",
     },
     form: {
       location: "ನಿಮ್ಮ ಸ್ಥಳ",
@@ -159,7 +161,8 @@ needsPlaceholder:
   },
 };
 
-export const challenges: Challenge[] = [
+// This is now MOCK data for the home page preview. The real data is in Firestore.
+export const challenges: {id: number, title: any, description: any, image: string}[] = [
   {
     id: 1,
     title: {
@@ -250,111 +253,3 @@ export const events: Event[] = [
     image: "event-2",
   },
 ];
-
-/*
-NOTE FOR DEVELOPERS:
-This file provides mock data for the UI. In a production application, this data
-would be fetched from a backend service like Firebase Firestore.
-
--------------------------------------------------
-FIREBASE IMPLEMENTATION EXAMPLE
--------------------------------------------------
-
-Below are the requested code snippets for initializing Firebase and fetching
-multilingual content from Firestore.
-
-1. Firestore Data Structure:
-
-Your Firestore might be structured like this to support multilingual content:
-
-/translations/{language_code}
-  - appName: "Haritha Kerala"
-  - tagline: "Cultivating a greener tomorrow..."
-  - nav_profile: "My Profile"
-  ... (other static text)
-
-/challenges/{challenge_id}
-  - image: "gs://bucket/image.png"
-  - title: { en: "Pest Infestation", ml: "കീടബാധ", ... }
-  - description: { en: "...", ml: "...", ... }
-
-/events/{event_id}
-  - image: "gs://bucket/image.png"
-  - date: Firestore Timestamp
-  - title: { en: "Workshop", ml: "ശിൽപശാല", ... }
-  - location: { en: "Community Hall", ml: "കമ്മ്യൂണിറ്റി ഹാൾ", ... }
-
-
-2. Firebase Initialization (e.g., in a `lib/firebase.ts` file):
-
-import { initializeApp, getApps, FirebaseApp } from "firebase/app";
-import { getFirestore, Firestore } from "firebase/firestore";
-
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
-
-let app: FirebaseApp;
-let db: Firestore;
-
-if (!getApps().length) {
-  app = initializeApp(firebaseConfig);
-} else {
-  app = getApps()[0];
-}
-
-db = getFirestore(app);
-
-export { app, db };
-
-
-3. Fetching Dynamic Content (Example in a Server Component):
-
-import { db } from '@/lib/firebase';
-import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
-import { unstable_cache } from 'next/cache';
-
-// Fetch static translations
-export const getTranslations = unstable_cache(
-  async (lang: string) => {
-    const docRef = doc(db, 'translations', lang);
-    const docSnap = await getDoc(docRef);
-    if (docSnap.exists()) {
-      return docSnap.data();
-    }
-    // Fallback to English
-    const fallbackRef = doc(db, 'translations', 'en');
-    const fallbackSnap = await getDoc(fallbackRef);
-    return fallbackSnap.data();
-  },
-  ['translations']
-);
-
-// Fetch challenges and extract text for the current language
-export const getChallenges = unstable_cache(
-  async (lang: string) => {
-    const challengesCol = collection(db, 'challenges');
-    const challengesSnap = await getDocs(challengesCol);
-    return challengesSnap.docs.map(d => {
-      const data = d.data();
-      return {
-        id: d.id,
-        title: data.title[lang] || data.title.en,
-        description: data.description[lang] || data.description.en,
-        image: data.image
-      }
-    });
-  },
-  ['challenges']
-);
-
-// In your page.tsx (Server Component)
-// const translations = await getTranslations(params.lang);
-// const challenges = await getChallenges(params.lang);
-
-*/

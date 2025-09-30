@@ -1,3 +1,6 @@
+
+import type { Timestamp } from "firebase/firestore";
+
 export type LanguageCode = "en" | "ml" | "ta" | "kn" | "tu";
 
 export type LocalizedText = {
@@ -36,11 +39,21 @@ export interface AppContent {
 }
 
 export interface Challenge {
-  id: number;
+  id: string;
   title: LocalizedText;
   description: LocalizedText;
-  image: string;
+  startDate?: Timestamp;
+  endDate?: Timestamp;
+  reward: LocalizedText;
 }
+
+export interface UserChallenge {
+  status: 'in-progress' | 'completed';
+  progress: number;
+  joinedAt: Timestamp;
+  completedAt?: Timestamp;
+}
+
 
 export interface Event {
   id: number;

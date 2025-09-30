@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -64,12 +65,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="challenges" className="py-12 md:py-16">
+        <section id="challenges-preview" className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
             <div className="mb-8 text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
                 {t("sections.challenges")}
               </h2>
+              <p className="text-muted-foreground mt-2">A preview of our current farming challenges. Join to earn rewards!</p>
             </div>
             <div className="grid gap-8 md:grid-cols-2">
               {challenges.map((challenge) => {
@@ -94,6 +96,9 @@ export default function Home() {
                       <p className="text-muted-foreground">
                         {challenge.description[language]}
                       </p>
+                       <Link href="/challenges" passHref>
+                          <Button className="mt-4">View All Challenges</Button>
+                        </Link>
                     </CardContent>
                   </Card>
                 );
@@ -160,13 +165,13 @@ export default function Home() {
           </div>
           <div className="flex gap-4">
             <Link
-              href="#"
+              href="/profile"
               className="text-sm text-muted-foreground hover:text-foreground"
             >
               {t("nav.profile")}
             </Link>
             <Link
-              href="#"
+              href="/challenges"
               className="text-sm text-muted-foreground hover:text-foreground"
             >
               {t("nav.challenges")}

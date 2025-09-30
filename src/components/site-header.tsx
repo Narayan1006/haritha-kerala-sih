@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Leaf, Menu, User } from "lucide-react";
+import { Leaf, Menu, User, Target } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/hooks/use-language";
 import { useHeaderTags } from "@/hooks/use-header-tags";
@@ -22,9 +22,9 @@ export default function SiteHeader() {
   const { user } = useAuth();
 
   const navItems = [
-    { href: "#challenges", label: t("nav.challenges") },
-    { href: "#learning", label: t("nav.learning") },
-    { href: "#marketplace", label: t("nav.marketplace") },
+    { href: "/challenges", label: t("nav.challenges") },
+    { href: "/#learning", label: t("nav.learning") },
+    { href: "/#marketplace", label: t("nav.marketplace") },
   ];
 
   return (
