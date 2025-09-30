@@ -108,16 +108,18 @@ export default function RegisterPage() {
       
       toast({
         title: "Registration Successful",
-        description: "Welcome! You are now being redirected to your profile.",
+        description: "Welcome! You are now being redirected.",
       });
 
-      router.push("/profile");
+      router.push("/");
 
     } catch (error: any) {
       console.error("Registration Error:", error);
       let errorMessage = "An unknown error occurred. Please try again.";
       if (error.code === "auth/email-already-in-use") {
         errorMessage = "This email address is already in use. Please use a different email or log in.";
+      } else if (error.code === "auth/network-request-failed") {
+        errorMessage = "A network error occurred. Please check your internet connection and try again.";
       }
       setFormError(errorMessage);
     } finally {
