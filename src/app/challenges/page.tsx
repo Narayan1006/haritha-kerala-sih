@@ -50,38 +50,44 @@ export default function ChallengesPage() {
 
   useEffect(() => {
     setLoading(true);
-    // Fetch all global challenges
-    const challengesRef = collection(db, "challenges");
-    const unsubscribeChallenges = onSnapshot(challengesRef, (snapshot) => {
-      const allChallenges = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id } as Challenge));
+    const challengesRef = collection(db, 'challenges');
+    
+    const unsubscribeChallenges = onSnapshot(challengesRef, (challengeSnapshot) => {
+      const allChallenges = challengeSnapshot.docs.map(doc => ({ ...doc.data(), id: doc.id } as Challenge));
 
       if (user) {
-        // If user is logged in, fetch their specific challenge data
-        const userChallengesRef = collection(db, "users", user.uid, "challenges");
+        const userChallengesRef = collection(db, 'users', user.uid, 'challenges');
         const unsubscribeUserChallenges = onSnapshot(userChallengesRef, (userSnapshot) => {
-            const userChallengesData = new Map(userSnapshot.docs.map(doc => [doc.id, doc.data() as UserChallenge]));
-            
-            const merged = allChallenges.map(challenge => ({
-                ...challenge,
-                userStatus: userChallengesData.get(challenge.id),
-            }));
+          const userChallengesData = new Map(userSnapshot.docs.map(doc => [doc.id, doc.data() as UserChallenge]));
+          
+          const mergedChallenges = allChallenges.map(challenge => ({
+            ...challenge,
+            userStatus: userChallengesData.get(challenge.id),
+          }));
 
-            setChallenges(merged);
-            setLoading(false);
+          setChallenges(mergedChallenges);
+          setLoading(false);
         });
 
-        return () => unsubscribeUserChallenges();
+        // Initial load without user data
+        setChallenges(allChallenges);
+        setLoading(false);
 
+        return () => unsubscribeUserChallenges();
       } else {
-        // If user is not logged in, just show global challenges
+        // Not logged in, just show global challenges
         setChallenges(allChallenges);
         setLoading(false);
       }
+    }, (error) => {
+        console.error("Error fetching challenges: ", error);
+        toast({ variant: "destructive", title: "Error", description: "Could not load challenges." });
+        setLoading(false);
     });
 
     return () => unsubscribeChallenges();
+  }, [user, toast]);
 
-  }, [user]);
 
   const handleJoinChallenge = async (challengeId: string) => {
     if (!user) return;
