@@ -4,9 +4,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { Award, Edit, LogOut, ShieldCheck, Target, UserCircle } from "lucide-react";
+import { Award, Edit, LogOut, UserCircle, Target } from "lucide-react";
 
 import SiteHeader from "@/components/site-header";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,6 @@ interface UserProfile {
   sustainabilityScore: number;
 }
 
-// TODO: Replace with real data fetched from Firestore
 const activeChallenges: any[] = [];
 const earnedBadges: any[] = [];
 
@@ -44,31 +43,35 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    const authUnsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
-        try {
-          const docRef = doc(db, "users", currentUser.uid, "profile", "data");
-          const docSnap = await getDoc(docRef);
+        setLoading(true);
+        const docRef = doc(db, "users", currentUser.uid, "profile", "data");
 
+        const profileUnsubscribe = onSnapshot(docRef, (docSnap) => {
           if (docSnap.exists()) {
             setProfile(docSnap.data() as UserProfile);
           } else {
-             console.log("No such document!");
-             toast({ variant: "destructive", title: "Could not find your profile data."})
+            console.log("No such document!");
           }
-        } catch(error) {
+          setLoading(false);
+        }, (error) => {
             console.error("Error fetching profile", error);
             toast({ variant: "destructive", title: "Error fetching profile."})
-        } finally {
             setLoading(false);
-        }
+        });
+        
+        // Return the inner unsubscribe function to clean up the profile listener
+        // when the user changes or component unmounts.
+        return () => profileUnsubscribe();
+
       } else {
         router.push("/");
       }
     });
 
-    return () => unsubscribe();
+    return () => authUnsubscribe();
   }, [router, toast]);
   
   const handleSignOut = async () => {
@@ -82,7 +85,7 @@ export default function ProfilePage() {
     }
   };
 
-  if (loading) {
+  if (loading || !profile) {
     return (
       <div className="flex min-h-screen w-full flex-col bg-background/80">
         <SiteHeader />
@@ -104,7 +107,7 @@ export default function ProfilePage() {
     );
   }
 
-  if (!user || !profile) {
+  if (!user) {
     return (
         <div className="flex min-h-screen w-full flex-col bg-background/80">
             <SiteHeader />
