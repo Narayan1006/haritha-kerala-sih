@@ -1,6 +1,7 @@
+
 "use client";
 
-import { Leaf, Menu } from "lucide-react";
+import { Leaf, Menu, User } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/hooks/use-language";
 import { useHeaderTags } from "@/hooks/use-header-tags";
@@ -12,13 +13,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/hooks/use-auth";
+
 
 export default function SiteHeader() {
   const { t } = useLanguage();
   const tags = useHeaderTags();
+  const { user } = useAuth();
 
   const navItems = [
-    { href: "#profile", label: t("nav.profile") },
     { href: "#challenges", label: t("nav.challenges") },
     { href: "#learning", label: t("nav.learning") },
     { href: "#marketplace", label: t("nav.marketplace") },
@@ -47,7 +50,7 @@ export default function SiteHeader() {
             </span>
           ))}
         </div>
-        <div className="flex flex-1 items-center justify-end gap-4">
+        <div className="flex flex-1 items-center justify-end gap-2 md:gap-4">
           <nav className="hidden items-center gap-4 md:flex">
             {navItems.map((item) => (
               <Link
@@ -59,7 +62,21 @@ export default function SiteHeader() {
               </Link>
             ))}
           </nav>
+          
           <LanguageSwitcher />
+
+          {user ? (
+            <Link href="/profile" passHref>
+               <Button variant="ghost" size="icon" aria-label="Profile">
+                  <User />
+               </Button>
+            </Link>
+          ) : (
+             <Link href="/register" passHref>
+               <Button>Register</Button>
+            </Link>
+          )}
+
           <div className="md:hidden">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
