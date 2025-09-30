@@ -1,14 +1,28 @@
 "use client";
 
-import { Leaf } from "lucide-react";
+import { Leaf, Menu } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/hooks/use-language";
 import { useHeaderTags } from "@/hooks/use-header-tags";
 import { LanguageSwitcher } from "./language-switcher";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function SiteHeader() {
   const { t } = useLanguage();
   const tags = useHeaderTags();
+
+  const navItems = [
+    { href: "#profile", label: t("nav.profile") },
+    { href: "#challenges", label: t("nav.challenges") },
+    { href: "#learning", label: t("nav.learning") },
+    { href: "#marketplace", label: t("nav.marketplace") },
+  ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-sm">
@@ -20,21 +34,49 @@ export default function SiteHeader() {
           </span>
         </Link>
         <div className="flex items-center gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag.id}
-                className="px-2 py-1 text-xs font-semibold rounded-full"
-                style={{
-                  backgroundColor: tag.color,
-                  color: 'hsl(var(--primary-foreground))',
-                }}
+          {tags.map((tag) => (
+            <span
+              key={tag.id}
+              className="hidden rounded-full px-2 py-1 text-xs font-semibold md:inline-block"
+              style={{
+                backgroundColor: tag.color,
+                color: "hsl(var(--primary-foreground))",
+              }}
+            >
+              {tag.text}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-1 items-center justify-end gap-4">
+          <nav className="hidden items-center gap-4 md:flex">
+            {navItems.map((item) => (
+              <Link
+                href={item.href}
+                key={item.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                {tag.text}
-              </span>
+                {item.label}
+              </Link>
             ))}
-          </div>
-        <div className="flex flex-1 items-center justify-end">
+          </nav>
           <LanguageSwitcher />
+          <div className="md:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {navItems.map((item) => (
+                  <DropdownMenuItem key={item.href} asChild>
+                    <Link href={item.href}>{item.label}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
       </div>
     </header>

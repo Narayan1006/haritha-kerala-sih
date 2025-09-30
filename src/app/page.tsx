@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  UserCircle,
   ShieldAlert,
   BookText,
   Store,
@@ -59,44 +58,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="navigation" className="py-12 md:py-16">
-          <div className="container px-4 md:px-6">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-4 lg:gap-8">
-              {[
-                {
-                  href: "#profile",
-                  label: t("nav.profile"),
-                  icon: UserCircle,
-                },
-                {
-                  href: "#challenges",
-                  label: t("nav.challenges"),
-                  icon: ShieldAlert,
-                },
-                {
-                  href: "#learning",
-                  label: t("nav.learning"),
-                  icon: BookText,
-                },
-                {
-                  href: "#marketplace",
-                  label: t("nav.marketplace"),
-                  icon: Store,
-                },
-              ].map((item) => (
-                <Link href={item.href} key={item.href} legacyBehavior>
-                  <a className="group flex flex-col items-center justify-center gap-4 rounded-lg border bg-card p-6 text-center shadow-sm transition-all hover:bg-accent hover:text-accent-foreground hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <item.icon className="h-12 w-12 text-primary transition-colors group-hover:text-accent-foreground" />
-                    <span className="font-headline text-lg font-semibold">
-                      {item.label}
-                    </span>
-                  </a>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-        
         <section id="learning" className="bg-background/80 py-12 md:py-16">
           <div className="container px-4 md:px-6">
              <FarmingTipsGenerator />
