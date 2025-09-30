@@ -1,0 +1,24 @@
+import { initializeApp, getApps, FirebaseApp } from "firebase/app";
+import { getFirestore, Firestore } from "firebase/firestore";
+
+const firebaseConfig = {
+  "projectId": "studio-2205846821-3c99a",
+  "appId": "1:40659131495:web:d0c3840628605c3af488c2",
+  "apiKey": "AIzaSyCGUNLX9gSX65F5kjQPSKq5ws05R79jnt4",
+  "authDomain": "studio-2205846821-3c99a.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "40659131495"
+};
+
+let app: FirebaseApp;
+let db: Firestore;
+
+if (!getApps().length) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApps()[0];
+}
+
+db = getFirestore(app);
+
+export { app, db };

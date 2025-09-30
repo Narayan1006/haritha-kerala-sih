@@ -53,3 +53,10 @@ export interface Event {
 export type AllContent = {
   [key in LanguageCode]: AppContent;
 };
+
+export interface HeaderTag {
+    id: string;
+    text: string;
+    color: string;
+    visible: boolean;
+}
