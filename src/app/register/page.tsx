@@ -111,7 +111,7 @@ export default function RegisterPage() {
         description: "Welcome! You are now being redirected.",
       });
 
-      router.push("/");
+      router.push("/profile");
 
     } catch (error: any) {
       console.error("Registration Error:", error);
