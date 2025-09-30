@@ -31,15 +31,9 @@ interface UserProfile {
   sustainabilityScore: number;
 }
 
-// Mock Data
-const activeChallenges = [
-    { id: 1, title: "Reduce Water Usage by 10%", progress: 75 },
-    { id: 2, title: "Implement Composting System", progress: 40 },
-];
-const earnedBadges = [
-    { id: 1, title: "Eco-Beginner", icon: <Award className="h-5 w-5" /> },
-    { id: 2, title: "Water Saver", icon: <ShieldCheck className="h-5 w-5" /> },
-];
+// TODO: Replace with real data fetched from Firestore
+const activeChallenges: any[] = [];
+const earnedBadges: any[] = [];
 
 
 export default function ProfilePage() {
@@ -70,7 +64,6 @@ export default function ProfilePage() {
             setLoading(false);
         }
       } else {
-        // If no user, redirect to home and stop loading.
         router.push("/");
       }
     });
@@ -112,7 +105,6 @@ export default function ProfilePage() {
   }
 
   if (!user || !profile) {
-    // This will be briefly shown before the redirect in useEffect kicks in
     return (
         <div className="flex min-h-screen w-full flex-col bg-background/80">
             <SiteHeader />
@@ -130,7 +122,6 @@ export default function ProfilePage() {
       <SiteHeader />
       <main className="flex-1 py-8 md:py-12">
         <div className="container px-4 md:px-6">
-          {/* Profile Header */}
           <Card className="overflow-hidden">
             <CardContent className="p-6 flex flex-col sm:flex-row items-center gap-6">
                 <UserCircle className="h-24 w-24 text-muted-foreground" />
@@ -147,9 +138,7 @@ export default function ProfilePage() {
           </Card>
 
           <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {/* Main Content */}
             <div className="md:col-span-2 space-y-8">
-              {/* Active Challenges */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -157,22 +146,24 @@ export default function ProfilePage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-4">
-                    {activeChallenges.map(challenge => (
-                        <li key={challenge.id}>
-                            <p className="font-medium mb-1">{challenge.title}</p>
-                            <Progress value={challenge.progress} className="h-3"/>
-                            <p className="text-xs text-muted-foreground text-right mt-1">{challenge.progress}% complete</p>
-                        </li>
-                    ))}
-                  </ul>
+                  {activeChallenges.length > 0 ? (
+                    <ul className="space-y-4">
+                      {activeChallenges.map(challenge => (
+                          <li key={challenge.id}>
+                              <p className="font-medium mb-1">{challenge.title}</p>
+                              <Progress value={challenge.progress} className="h-3"/>
+                              <p className="text-xs text-muted-foreground text-right mt-1">{challenge.progress}% complete</p>
+                          </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-muted-foreground">No active challenges yet.</p>
+                  )}
                 </CardContent>
               </Card>
             </div>
 
-            {/* Side Content */}
             <div className="space-y-8">
-              {/* Sustainability Score */}
               <Card className="text-center">
                 <CardHeader>
                   <CardTitle>Sustainability Score</CardTitle>
@@ -183,7 +174,6 @@ export default function ProfilePage() {
                 </CardContent>
               </Card>
 
-              {/* Badges */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -191,11 +181,15 @@ export default function ProfilePage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-4">
-                    {earnedBadges.map(badge => (
-                        <Badge key={badge.id} variant="secondary" className="text-base py-2 px-4 flex items-center gap-2">
-                            {badge.icon} {badge.title}
-                        </Badge>
-                    ))}
+                    {earnedBadges.length > 0 ? (
+                      earnedBadges.map(badge => (
+                          <Badge key={badge.id} variant="secondary" className="text-base py-2 px-4 flex items-center gap-2">
+                              {badge.icon} {badge.title}
+                          </Badge>
+                      ))
+                    ) : (
+                       <p className="text-muted-foreground text-sm">Complete challenges to earn badges!</p>
+                    )}
                 </CardContent>
               </Card>
             </div>

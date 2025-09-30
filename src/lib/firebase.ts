@@ -1,14 +1,15 @@
+
 import { initializeApp, getApps, FirebaseApp } from "firebase/app";
 import { getFirestore, Firestore } from "firebase/firestore";
 import { getAuth, Auth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCGUNLX9gSX65F5kjQPSKq5ws05R79jnt4",
-  authDomain: "studio-2205846821-3c99a.firebaseapp.com",
-  projectId: "studio-2205846821-3c99a",
-  storageBucket: "studio-2205846821-3c99a.appspot.com",
-  messagingSenderId: "40659131495",
-  appId: "1:40659131495:web:d0c3840628605c3af488c2",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
 let app: FirebaseApp;
