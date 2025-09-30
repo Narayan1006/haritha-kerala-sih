@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "Lush green tea plantations in Kerala",
-      "imageUrl": "https://images.unsplash.com/photo-1701680460149-d3884667b40b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWElMjBwbGFudGF0aW9ufGVufDB8fHx8MTc1OTIxNTE2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tea plantation"
+      "description": "Serene rice fields in Palakkad, Kerala",
+      "imageUrl": "https://images.pexels.com/photos/30778657/pexels-photo-30778657.jpeg",
+      "imageHint": "rice fields"
     },
     {
       "id": "challenge-1",
