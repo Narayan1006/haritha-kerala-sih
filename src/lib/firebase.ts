@@ -1,5 +1,6 @@
 import { initializeApp, getApps, FirebaseApp } from "firebase/app";
 import { getFirestore, Firestore } from "firebase/firestore";
+import { getAuth, Auth } from "firebase/auth";
 
 const firebaseConfig = {
   "projectId": "studio-2205846821-3c99a",
@@ -12,6 +13,7 @@ const firebaseConfig = {
 
 let app: FirebaseApp;
 let db: Firestore;
+let auth: Auth;
 
 if (!getApps().length) {
   app = initializeApp(firebaseConfig);
@@ -20,5 +22,6 @@ if (!getApps().length) {
 }
 
 db = getFirestore(app);
+auth = getAuth(app);
 
-export { app, db };
+export { app, db, auth };
