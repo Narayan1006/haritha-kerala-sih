@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
-import { doc, onSnapshot } from "firebase/firestore";
+import { doc, onSnapshot, writeBatch } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { Award, Edit, LogIn, LogOut, UserCircle, Target } from "lucide-react";
+import { Award, Edit, LogIn, LogOut, UserCircle, Target, Database } from "lucide-react";
 
 import SiteHeader from "@/components/site-header";
 import { Button } from "@/components/ui/button";
@@ -44,6 +44,7 @@ export default function ProfilePage() {
   const { user, loading: authLoading } = useAuth();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(true);
+  const [isSeeding, setIsSeeding] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -52,21 +53,15 @@ export default function ProfilePage() {
         if (docSnap.exists()) {
           setProfile(docSnap.data() as UserProfile);
         } else {
-          console.error("Profile data not found!");
-          toast({
-            variant: "destructive",
-            title: "Error",
-            description: "Could not find your profile data.",
-          });
+          // Profile might not be created yet if registration is in progress
         }
         setProfileLoading(false);
       });
       return () => unsubscribe();
     } else if (!authLoading) {
-      // If user is not logged in and auth check is complete
       setProfileLoading(false);
     }
-  }, [user, authLoading, toast]);
+  }, [user, authLoading]);
   
   const handleSignOut = async () => {
     try {
@@ -78,6 +73,78 @@ export default function ProfilePage() {
       toast({ variant: "destructive", title: "Sign Out Failed", description: "Could not sign you out. Please try again." });
     }
   };
+
+  const handleSeedDatabase = async () => {
+      setIsSeeding(true);
+      toast({ title: "Seeding Database...", description: "Please wait while we add sample data." });
+      try {
+        const batch = writeBatch(db);
+
+        // Challenges
+        const challenges = [
+            {
+                id: 'challenge-001',
+                title: { en: "Master Composting", ml: "കമ്പോസ്റ്റിംഗ് മാസ്റ്റർ ചെയ്യുക", ta: "உரமாக்குவதில் தேர்ச்சி பெறுங்கள்", kn: "ಕಾಂಪೋಸ್ಟಿಂಗ್‌ನಲ್ಲಿ ಪರಿಣತಿ", tu: "ಗೊಬ್ಬರ ಮಲ್ಪುನೆಡ್ ಮಾಸ್ಟರ್" },
+                description: { en: "Create and maintain a compost pile for 30 days.", ml: "30 ദിവസം കമ്പോസ്റ്റ് ഉണ്ടാക്കി പരിപാലിക്കുക.", ta: "30 நாட்களுக்கு உரம் தயாரித்து பராமரிக்கவும்.", kn: "30 ದಿನಗಳ ಕಾಲ ಕಾಂಪೋಸ್ಟ್ ರಾಶಿಯನ್ನು ರಚಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.", tu: "30 ದಿನೊ ಮುಟ್ಟ ಗೊಬ್ಬರ ರಾಶಿನ್ ರಚನೆ ಮಲ್ತ್ ನಿರ್ವಹಣೆ ಮಲ್ಪುಲೆ." },
+                reward: { en: "Compost King Badge", ml: "കമ്പോസ്റ്റ് കിംഗ് ബാഡ്ജ്", ta: "கம்போஸ்ட் கிங் பேட்ஜ்", kn: "ಕಾಂಪೋಸ್ಟ್ ಕಿಂಗ್ ಬ್ಯಾಡ್ಜ್", tu: "ಗೊಬ್ಬರ ಕಿಂಗ್ ಬ್ಯಾಡ್ಜ್" },
+                startDate: new Date(),
+                endDate: new Date(new Date().setDate(new Date().getDate() + 30)),
+            },
+            {
+                id: 'challenge-002',
+                title: { en: "Rainwater Harvesting", ml: "മഴവെള്ള സംഭരണം", ta: "மழைநீர் சேகரிப்பு", kn: "ಮಳೆನೀರು ಕೊಯ್ಲು", tu: "ಬರ್ಸದ ನೀರ್ ಸಂಗ್ರಹ" },
+                description: { en: "Install a basic rainwater harvesting system.", ml: "ഒരു അടിസ്ഥാന മഴവെള്ള സംഭരണ ​​സംവിധാനം സ്ഥാപിക്കുക.", ta: "ஒரு அடிப்படை மழைநீர் சேகரிப்பு அமைப்பை நிறுவவும்.", kn: "ಮೂಲಭೂತ ಮಳೆನೀರು ಕೊಯ್ಲು ವ್ಯವಸ್ಥೆಯನ್ನು ಸ್ಥಾಪಿಸಿ.", tu: "ಒಂಜಿ ಮೂಲ ಬರ್ಸದ ನೀರ್ ಸಂಗ್ರಹ ವ್ಯವಸ್ಥೆನ್ ಸ್ಥಾಪನೆ ಮಲ್ಪುಲೆ." },
+                reward: { en: "Water Guardian Badge", ml: "ജല രക്ഷാധികാരി ബാഡ്ജ്", ta: "நீர் பாதுகாவலர் பேட்ஜ்", kn: "ನೀರಿನ ರಕ್ಷಕ ಬ್ಯಾಡ್ಜ್", tu: "ನೀರ್ ರಕ್ಷಕ ಬ್ಯಾಡ್ಜ್" },
+                startDate: new Date(),
+                endDate: new Date(new Date().setDate(new Date().getDate() + 60)),
+            },
+        ];
+        challenges.forEach(c => {
+            const ref = doc(db, 'challenges', c.id);
+            batch.set(ref, c);
+        });
+
+        // Topics
+        const topics = [
+            { id: 'crop-management', icon: 'Sprout', postCount: 2, title: { en: 'Crop Management', ml: 'വിള പരിപാലനം', ta: 'பயிர் மேலாண்மை', kn: 'ಬೆಳೆ ನಿರ್ವಹಣೆ', tu: 'ಬುಲೆ ನಿರ್ವಹಣೆ' }, description: { en: 'Discussions on crop rotation, planting techniques, and harvesting.', ml: 'വിള ഭ്രമണം, നടീൽ രീതികൾ, വിളവെടുപ്പ് എന്നിവയെക്കുറിച്ചുള്ള ചർച്ചകൾ.', ta: 'பயிர் சுழற்சி, நடவு நுட்பங்கள் மற்றும் அறுவடை பற்றிய விவாதங்கள்.', kn: 'ಬೆಳೆ ಸರದಿ, ನೆಡುವ ತಂತ್ರಗಳು ಮತ್ತು ಕೊಯ್ಲು ಕುರಿತ ಚರ್ಚೆಗಳು.', tu: 'ಬುಲೆ ಸರದಿ, ನಡುಪುನ ತಂತ್ರೊಲು ಬೊಕ್ಕ ಕೊಯ್ಲು ಬಗ್ಗೆ ಚರ್ಚೆಲು.' } },
+            { id: 'pest-control', icon: 'ShieldAlert', postCount: 1, title: { en: 'Pest & Disease Control', ml: 'കീട-രോഗ നിയന്ത്രണം', ta: 'பூச்சி மற்றும் நோய் கட்டுப்பாடு', kn: 'ಕೀಟ ಮತ್ತು ರೋಗ ನಿಯಂತ್ರಣ', tu: 'ಕೀಟ ಬೊಕ್ಕ ರೋಗ ನಿಯಂತ್ರಣ' }, description: { en: 'Strategies for managing pests and diseases sustainably.', ml: 'കീടങ്ങളെയും രോഗങ്ങളെയും സുസ്ഥിരമായി നിയന്ത്രിക്കുന്നതിനുള്ള തന്ത്രങ്ങൾ.', ta: 'பூச்சிகள் மற்றும் நோய்களை స్థిరంగా நிர்வகிப்பதற்கான தந்திரங்கள்.', kn: 'ಕೀಟಗಳು ಮತ್ತು ರೋಗಗಳನ್ನು ಸಮರ್ಥನೀಯವಾಗಿ ನಿರ್ವಹಿಸುವ ತಂತ್ರಗಳು.', tu: 'ಕೀಟೊಲು ಬೊಕ್ಕ ರೋಗೊಲೆನ್ ಸಮರ್ಥನೀಯವಾದ್ ನಿರ್ವಹಣೆ ಮಲ್ಪುನ ತಂತ್ರೊಲು.' } },
+        ];
+        topics.forEach(t => {
+            const ref = doc(db, 'topics', t.id);
+            batch.set(ref, t);
+        });
+
+        // Posts
+        const posts = [
+            { id: 'post-001', topicId: 'crop-management', authorId: 'system', authorName: 'Admin', title: 'Best practices for paddy cultivation?', content: 'What are the most effective sustainable methods for increasing paddy yield in the Kuttanad region?', replyCount: 1, isVerified: false, createdAt: new Date() },
+            { id: 'post-002', topicId: 'crop-management', authorId: 'system', authorName: 'Admin', title: 'Coconut Tree Fertilization', content: 'Looking for organic fertilizer recommendations for coconut trees.', replyCount: 0, isVerified: false, createdAt: new Date() },
+            { id: 'post-003', topicId: 'pest-control', authorId: 'system', authorName: 'Admin', title: 'How to handle brown planthoppers?', content: 'The brown planthopper is destroying my rice paddy. What are some effective organic control methods?', replyCount: 1, isVerified: true, createdAt: new Date() },
+        ];
+        posts.forEach(p => {
+            const ref = doc(db, 'posts', p.id);
+            batch.set(ref, p);
+        });
+        
+        // Comments
+        const comments = [
+            { id: 'comment-001', postId: 'post-001', authorId: 'system', authorName: 'Ravi', content: 'Using the System of Rice Intensification (SRI) method has shown great results for me. It uses less water and seeds.', isSolution: false, createdAt: new Date() },
+            { id: 'comment-002', postId: 'post-003', authorId: 'system', authorName: 'Priya', content: 'Try introducing ladybugs! They are natural predators of planthoppers and can control the population without chemicals.', isSolution: true, createdAt: new Date() },
+        ];
+        comments.forEach(c => {
+            const ref = doc(db, 'comments', c.id);
+            batch.set(ref, c);
+        });
+
+        await batch.commit();
+        toast({ title: "Success!", description: "Sample data has been added to your database." });
+
+      } catch (error) {
+          console.error("Database seeding failed: ", error);
+          toast({ variant: "destructive", title: "Seeding Failed", description: "Could not add sample data. Check the console for errors." });
+      } finally {
+          setIsSeeding(false);
+      }
+  }
 
   const isLoading = authLoading || profileLoading;
 
@@ -170,10 +237,23 @@ export default function ProfilePage() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-muted-foreground">No active challenges yet.</p>
+                    <p className="text-muted-foreground">No active challenges yet. Try seeding the database!</p>
                   )}
                 </CardContent>
               </Card>
+                 <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Database /> Developer Actions
+                      </CardTitle>
+                       <CardDescription>Use this to populate your database with sample data.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Button onClick={handleSeedDatabase} disabled={isSeeding}>
+                            {isSeeding ? "Seeding..." : "Seed Database"}
+                        </Button>
+                    </CardContent>
+                 </Card>
             </div>
 
             <div className="space-y-8">
