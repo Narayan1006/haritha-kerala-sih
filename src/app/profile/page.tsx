@@ -43,35 +43,32 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const authUnsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
-        setLoading(true);
-        const docRef = doc(db, "users", currentUser.uid, "profile", "data");
-
-        const profileUnsubscribe = onSnapshot(docRef, (docSnap) => {
+        const profileRef = doc(db, "users", currentUser.uid, "profile", "data");
+        const unsubProfile = onSnapshot(profileRef, (docSnap) => {
           if (docSnap.exists()) {
             setProfile(docSnap.data() as UserProfile);
           } else {
-            console.log("No such document!");
+            console.error("Profile data not found!");
+            toast({
+              variant: "destructive",
+              title: "Error",
+              description: "Could not find your profile data.",
+            });
           }
           setLoading(false);
-        }, (error) => {
-            console.error("Error fetching profile", error);
-            toast({ variant: "destructive", title: "Error fetching profile."})
-            setLoading(false);
         });
-        
-        // Return the inner unsubscribe function to clean up the profile listener
-        // when the user changes or component unmounts.
-        return () => profileUnsubscribe();
-
+        return () => unsubProfile();
       } else {
+        setUser(null);
+        setProfile(null);
         router.push("/");
       }
     });
 
-    return () => authUnsubscribe();
+    return () => unsubscribe();
   }, [router, toast]);
   
   const handleSignOut = async () => {
@@ -131,6 +128,7 @@ export default function ProfilePage() {
                 <div className="flex-grow text-center sm:text-left">
                     <h1 className="text-3xl font-bold font-headline">{profile.name}</h1>
                     <p className="text-muted-foreground">{profile.location}</p>
+
                     <p className="text-sm text-muted-foreground mt-1">{profile.mainCrops} | {profile.farmSize}</p>
                 </div>
                 <div className="flex flex-shrink-0 gap-2">
