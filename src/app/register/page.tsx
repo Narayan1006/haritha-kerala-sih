@@ -33,6 +33,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const sustainablePractices = [
   { id: "composting", label: "Composting" },
@@ -47,6 +48,7 @@ export default function RegisterPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const FormSchema = z.object({
     name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -77,6 +79,7 @@ export default function RegisterPage() {
 
   async function onSubmit(data: z.infer<typeof FormSchema>) {
     setLoading(true);
+    setFormError(null);
     try {
       // 1. Create user with Firebase Auth
       const userCredential = await createUserWithEmailAndPassword(
@@ -116,11 +119,7 @@ export default function RegisterPage() {
       if (error.code === "auth/email-already-in-use") {
         errorMessage = "This email address is already in use.";
       }
-      toast({
-        variant: "destructive",
-        title: "Registration Failed",
-        description: errorMessage,
-      });
+      setFormError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -146,6 +145,12 @@ export default function RegisterPage() {
                   onSubmit={form.handleSubmit(onSubmit)}
                   className="space-y-6"
                 >
+                  {formError && (
+                    <Alert variant="destructive">
+                      <AlertTitle>Registration Failed</AlertTitle>
+                      <AlertDescription>{formError}</AlertDescription>
+                    </Alert>
+                  )}
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <FormField
                       control={form.control}
@@ -313,3 +318,5 @@ export default function RegisterPage() {
     </div>
   );
 }
+
+    
