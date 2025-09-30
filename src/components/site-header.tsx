@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Leaf, Menu, User, Target, ShoppingCart, MessageSquare } from "lucide-react";
+import { Leaf, Menu, User, Target, ShoppingCart, MessageSquare, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/hooks/use-language";
 import { useHeaderTags } from "@/hooks/use-header-tags";
@@ -22,6 +22,7 @@ export default function SiteHeader() {
   const { user } = useAuth();
 
   const navItems = [
+    { href: "/dashboard", label: t("nav.dashboard") },
     { href: "/challenges", label: t("nav.challenges") },
     { href: "/marketplace", label: t("nav.marketplace") },
     { href: "/forums", label: t("nav.forum") },

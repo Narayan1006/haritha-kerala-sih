@@ -12,6 +12,7 @@ export const content: AllContent = {
       learning: "Learning",
       marketplace: "Marketplace",
       forum: "Forum",
+      dashboard: "Dashboard",
     },
     sections: {
       insights: "Farming Insights",
@@ -34,6 +35,40 @@ export const content: AllContent = {
       contact: "Contact Us",
       quickLinks: "View Details",
     },
+    dashboard: {
+        tagline: "Your personal hub for sustainable farming excellence.",
+        score: {
+            title: "Sustainability Score",
+            rankIntro: "Your current rank is",
+            rankOutro: "in Kerala.",
+        },
+        leaderboard: {
+            title: "Community Leaderboard",
+        },
+        farm: {
+            title: "Virtual Farm Preview",
+            description: "Visualize and plan your sustainable practices. Hover over a plot for details.",
+        },
+        analytics: {
+            title: "Analytics",
+            subtitle: "Community Adoption of Sustainable Practices"
+        },
+        notifications: {
+            title: "Notifications",
+        },
+        offline: {
+            title: "Offline & SMS",
+            description: "Stay connected, even without internet.",
+            offlineMode: {
+                title: "Offline Mode",
+                p1: "Access learning materials and track challenge progress without a connection. Your data will sync automatically when you're back online.",
+            },
+            sms: {
+                title: "SMS Reminders",
+                p1: "Receive critical updates, market prices, and pest alerts directly to your phone via SMS, ensuring you never miss important information.",
+            },
+        },
+    },
   },
   ml: {
     appName: "ഹരിത കേരളം",
@@ -44,6 +79,7 @@ export const content: AllContent = {
       learning: "പഠനം",
       marketplace: "വിപണി",
       forum: "ഫോറം",
+      dashboard: "ഡാഷ്ബോർഡ്",
     },
     sections: {
       insights: "കാർഷിക ഉൾക്കാഴ്ചകൾ",
@@ -66,6 +102,40 @@ export const content: AllContent = {
       contact: "ഞങ്ങളെ സമീപിക്കുക",
       quickLinks: "വിശദാംശങ്ങൾ കാണുക",
     },
+     dashboard: {
+        tagline: "സുസ്ഥിര കാർഷിക മികവിനുള്ള നിങ്ങളുടെ വ്യക്തിഗത ഹബ്.",
+        score: {
+            title: "സുസ്ഥിരതാ സ്കോർ",
+            rankIntro: "നിങ്ങളുടെ നിലവിലെ റാങ്ക്",
+            rankOutro: "ആണ്, കേരളത്തിൽ.",
+        },
+        leaderboard: {
+            title: "കമ്മ്യൂണിറ്റി ലീഡർബോർഡ്",
+        },
+        farm: {
+            title: "വെർച്വൽ ഫാം പ്രിവ്യൂ",
+            description: "നിങ്ങളുടെ സുസ്ഥിര രീതികൾ ദൃശ്യവൽക്കരിക്കുകയും ആസൂത്രണം ചെയ്യുകയും ചെയ്യുക. വിശദാംശങ്ങൾക്കായി ഒരു പ്ലോട്ടിൽ ഹോവർ ചെയ്യുക.",
+        },
+        analytics: {
+            title: "അനലിറ്റിക്സ്",
+            subtitle: "സുസ്ഥിര രീതികൾ സമൂഹത്തിൽ സ്വീകരിക്കുന്നത്"
+        },
+        notifications: {
+            title: "അറിയിപ്പുകൾ",
+        },
+        offline: {
+            title: "ഓഫ്‌ലൈൻ & എസ്എംഎസ്",
+            description: "ഇൻ്റർനെറ്റ് ഇല്ലാതെയും ബന്ധം നിലനിർത്തുക.",
+            offlineMode: {
+                title: "ഓഫ്‌ലൈൻ മോഡ്",
+                p1: "കണക്ഷൻ ഇല്ലാതെ പഠന സാമഗ്രികൾ ആക്‌സസ് ചെയ്യുകയും ചലഞ്ച് പുരോഗതി ട്രാക്ക് ചെയ്യുകയും ചെയ്യുക. നിങ്ങൾ ഓൺലൈനിൽ തിരികെ വരുമ്പോൾ നിങ്ങളുടെ ഡാറ്റ സ്വയമേവ സമന്വയിക്കും.",
+            },
+            sms: {
+                title: "എസ്എംഎസ് ഓർമ്മപ്പെടുത്തലുകൾ",
+                p1: "നിർണായക അപ്‌ഡേറ്റുകൾ, മാർക്കറ്റ് വിലകൾ, കീടങ്ങളെക്കുറിച്ചുള്ള മുന്നറിയിപ്പുകൾ എന്നിവ SMS വഴി നിങ്ങളുടെ ഫോണിലേക്ക് നേരിട്ട് സ്വീകരിക്കുക.",
+            },
+        },
+    },
   },
   ta: {
     appName: "ஹரித கேரளா",
@@ -76,6 +146,7 @@ export const content: AllContent = {
       learning: "கற்றல்",
       marketplace: "சந்தை",
       forum: "மன்றம்",
+      dashboard: "டாஷ்போர்டு",
     },
     sections: {
       insights: "விவசாய நுண்ணறிவு",
@@ -99,6 +170,40 @@ needsPlaceholder:
       contact: "தொடர்பு கொள்ளவும்",
       quickLinks: "விவரங்களைக் காண்க",
     },
+    dashboard: {
+        tagline: "நிலையான விவசாய उत्कृष्टताவுக்கான உங்கள் தனிப்பட்ட மையம்.",
+        score: {
+            title: "நிலைத்தன்மை மதிப்பெண்",
+            rankIntro: "கேரளாவில் உங்கள் தற்போதைய தரவரிசை",
+            rankOutro: "ஆகும்.",
+        },
+        leaderboard: {
+            title: "சமூக முன்னிலை papan.",
+        },
+        farm: {
+            title: "மெய்நிகர் பண்ணை முன்னோட்டம்",
+            description: "உங்கள் நிலையான நடைமுறைகளை காட்சிப்படுத்தி திட்டமிடுங்கள். விவரங்களுக்கு ஒரு ப்ளாட்டின் மீது வட்டமிடுங்கள்.",
+        },
+        analytics: {
+            title: "பகுப்பாய்வு",
+            subtitle: "சமூகத்தில் நிலையான நடைமுறைகளை ஏற்றுக்கொள்வது"
+        },
+        notifications: {
+            title: "அறிவிப்புகள்",
+        },
+        offline: {
+            title: "ஆஃப்லைன் & எஸ்எம்எஸ்",
+            description: "இணையம் இல்லாமல் கூட இணைந்திருங்கள்.",
+            offlineMode: {
+                title: "ஆஃப்லைன் பயன்முறை",
+                p1: "இணைப்பு இல்லாமல் கற்றல் பொருட்களை அணுகவும் மற்றும் சவால் முன்னேற்றத்தை கண்காணிக்கவும். நீங்கள் மீண்டும் ஆன்லைனில் வரும்போது உங்கள் தரவு தானாகவே ஒத்திசைக்கப்படும்.",
+            },
+            sms: {
+                title: "எஸ்எம்எஸ் நினைவூட்டல்கள்",
+                p1: "முக்கியமான புதுப்பிப்புகள், சந்தை விலைகள் மற்றும் பூச்சி எச்சரிக்கைகளை உங்கள் தொலைபேசிக்கு எஸ்எம்எஸ் மூலம் நேரடியாகப் பெறுங்கள்.",
+            },
+        },
+    },
   },
   kn: {
     appName: "ಹರಿತ ಕೇರಳ",
@@ -109,6 +214,7 @@ needsPlaceholder:
       learning: "ಕಲಿಕೆ",
       marketplace: "ಮಾರುಕಟ್ಟೆ",
       forum: "ವೇದಿಕೆ",
+      dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     },
     sections: {
       insights: "ಕೃಷಿ ಒಳನೋಟಗಳು",
@@ -131,6 +237,40 @@ needsPlaceholder:
       contact: "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
       quickLinks: "ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
     },
+    dashboard: {
+        tagline: "ಸಮರ್ಥನೀಯ ಕೃಷಿ ಉತ್ಕೃಷ್ಟತೆಗಾಗಿ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಕೇಂದ್ರ.",
+        score: {
+            title: "ಸಮರ್ಥನೀಯತೆಯ ಅಂಕ",
+            rankIntro: "ಕೇರಳದಲ್ಲಿ ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಶ್ರೇಣಿ",
+            rankOutro: "ಆಗಿದೆ.",
+        },
+        leaderboard: {
+            title: "ಸಮುದಾಯದ ನಾಯಕರ ಪಟ್ಟಿ",
+        },
+        farm: {
+            title: "ವರ್ಚುವಲ್ ಫಾರ್ಮ್ ಪೂರ್ವವೀಕ್ಷಣೆ",
+            description: "ನಿಮ್ಮ ಸಮರ್ಥನೀಯ ಪದ್ಧತಿಗಳನ್ನು ದೃಶ್ಯೀಕರಿಸಿ ಮತ್ತು ಯೋಜಿಸಿ. ವಿವರಗಳಿಗಾಗಿ ಒಂದು ಪ್ಲಾಟ್ ಮೇಲೆ ಹೋವರ್ ಮಾಡಿ.",
+        },
+        analytics: {
+            title: "ವಿಶ್ಲೇಷಣೆ",
+            subtitle: "ಸಮುದಾಯದಲ್ಲಿ ಸಮರ್ಥನೀಯ ಪದ್ಧತಿಗಳ ಅಳವಡಿಕೆ"
+        },
+        notifications: {
+            title: "ಅಧಿಸೂಚನೆಗಳು",
+        },
+        offline: {
+            title: "ಆಫ್‌ಲೈನ್ ಮತ್ತು ಎಸ್‌ಎಂಎಸ್",
+            description: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಸಂಪರ್ಕದಲ್ಲಿರಿ.",
+            offlineMode: {
+                title: "ಆಫ್‌ಲೈನ್ ಮೋಡ್",
+                p1: "ಸಂಪರ್ಕವಿಲ್ಲದೆ ಕಲಿಕಾ ಸಾಮಗ್ರಿಗಳನ್ನು ಪ್ರವೇಶಿಸಿ ಮತ್ತು ಸವಾಲಿನ ಪ್ರಗತಿಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ. ನೀವು ಆನ್‌ಲೈನ್‌ಗೆ ಹಿಂತಿರುಗಿದಾಗ ನಿಮ್ಮ ಡೇಟಾ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಂಕ್ ಆಗುತ್ತದೆ.",
+            },
+            sms: {
+                title: "ಎಸ್‌ಎಂಎಸ್ ಜ್ಞಾಪನೆಗಳು",
+                p1: "ಪ್ರಮುಖ ನವೀಕರಣಗಳು, ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು ಮತ್ತು ಕೀಟಗಳ ಎಚ್ಚರಿಕೆಗಳನ್ನು ನೇರವಾಗಿ ನಿಮ್ಮ ಫೋನ್‌ಗೆ ಎಸ್‌ಎಂಎಸ್ ಮೂಲಕ ಸ್ವೀಕರಿಸಿ.",
+            },
+        },
+    },
   },
   tu: {
     appName: "ಹರಿತ ಕೇರಳ",
@@ -141,6 +281,7 @@ needsPlaceholder:
       learning: "ಕಲ್ಪುನೆ",
       marketplace: "ಮಾರುಕಟ್ಟೆ",
       forum: "ವೇದಿಕೆ",
+      dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     },
     sections: {
       insights: "ಕೃಷಿ ಮಾಹಿತಿ",
@@ -162,6 +303,40 @@ needsPlaceholder:
     footer: {
       contact: "ಎಂಕಲೆನ್ ಸಂಪರ್ಕಿಸಿ",
       quickLinks: "ವಿವರೊಲೆನ್ ತೂಲೆ",
+    },
+    dashboard: {
+        tagline: "ಸುಸ್ಥಿರ ಕೃಷಿ ಶ್ರೇಷ್ಠತೆಗ್ ನಿಕ್ಲೆನ ವೈಯಕ್ತಿಕ ಕೇಂದ್ರ.",
+        score: {
+            title: "ಸುಸ್ಥಿರತೆದ ಅಂಕ",
+            rankIntro: "ಕೇರಳೊಡು ನಿಕ್ಲೆನ ಇತ್ತೆದ റാങ്ക്",
+            rankOutro: "ಆತ್ಂಡ್.",
+        },
+        leaderboard: {
+            title: "ಸಮುದಾಯದ ಲೀಡರ್‌ಬೋರ್ಡ್",
+        },
+        farm: {
+            title: "ವರ್ಚುವಲ್ ಫಾರ್ಮ್ ಪೂರ್ವವೀಕ್ಷಣೆ",
+            description: "ನಿಕ್ಲೆನ ಸುಸ್ಥಿರ ಅಭ್ಯಾಸೊಲೆನ್ ದೃಶ್ಯೀಕರಿಸಲೆ ಬೊಕ್ಕ ಯೋಜನೆ ಮಲ್ಪುಲೆ. ವಿವರೊಲೆಗ್ ಒಂಜಿ ಪ್ಲಾಟ್‌ದ ಮಿತ್ತ್ ಹೋವರ್ ಮಲ್ಪುಲೆ.",
+        },
+        analytics: {
+            title: "ವಿಶ್ಲೇಷಣೆ",
+            subtitle: "ಸಮುದಾಯೊಡು ಸುಸ್ಥಿರ ಅಭ್ಯಾಸೊಲೆನ ಅಳವಡಿಕೆ"
+        },
+        notifications: {
+            title: "ಅறிಕೆಲು",
+        },
+        offline: {
+            title: "ಆಫ್‌ಲೈನ್ ಬೊಕ್ಕ ಎಸ್‌ಎಂಎಸ್",
+            description: "ಇಂಟರ್ನೆಟ್ ಇಜ್ಜಿಡಂದೆಲಾ ಸಂಪರ್ಕೊಡು ಇಪ್ಪುಲೆ.",
+            offlineMode: {
+                title: "ಆಫ್‌ಲೈನ್ ಮೋಡ್",
+                p1: "ಸಂಪರ್ಕ ಇಜ್ಜಿಡಂದೆ ಕಲ್ಪುನ ಸಾಮಗ್ರಿಲೆನ್ ಪ್ರವೇಶ ಮಲ್ಪುಲೆ ಬೊಕ್ಕ ಸವಾಲುದ ಪ್ರಗತಿನ್ ಟ್ರ್ಯಾಕ್ ಮಲ್ಪುಲೆ. ಈರ್ ಆನ್‌ಲೈನ್‌ಗ್ ಪಿರ ಬನ್ನಗ ನಿಕ್ಲೆನ ಡೇಟಾ ಸ್ವಯಂಚಾಲಿತವಾದ್ ಸಿಂಕ್ ಆಪುಂಡು.",
+            },
+            sms: {
+                title: "ಎಸ್‌ಎಂಎಸ್ ಜ್ಞಾಪಕೊಲು",
+                p1: "ಮುಖ್ಯವಾಯಿನ ಅപ്ഡೇಟ್‍ಲು, ಮಾರುಕಟ್ಟೆದ ಬೆಲೆಲು ಬೊಕ್ಕ ಕೀಟೊಲೆನ ಎಚ್ಚರಿಕೆಲೆನ್ ನೇರವಾದ್ ನಿಕ್ಲೆನ ಫೋನ್‌ಗ್ ಎಸ್‌ಎಂಎಸ್ ಮುಖಾಂತರ ಪಡೆಯಿರಿ.",
+            },
+        },
     },
   },
 };

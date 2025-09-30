@@ -16,6 +16,7 @@ export interface AppContent {
     learning: string;
     marketplace: string;
     forum: string;
+    dashboard: string;
   };
   sections: {
     insights: string;
@@ -37,6 +38,40 @@ export interface AppContent {
     contact: string;
     quickLinks: string;
   };
+  dashboard: {
+    tagline: string;
+    score: {
+        title: string;
+        rankIntro: string;
+        rankOutro: string;
+    },
+    leaderboard: {
+        title: string;
+    },
+    farm: {
+        title: string;
+        description: string;
+    },
+    analytics: {
+        title: string;
+        subtitle: string;
+    },
+    notifications: {
+        title: string;
+    },
+    offline: {
+        title: string;
+        description: string;
+        offlineMode: {
+            title: string;
+            p1: string;
+        },
+        sms: {
+            title: string;
+            p1: string;
+        },
+    },
+  },
 }
 
 export interface Challenge {
