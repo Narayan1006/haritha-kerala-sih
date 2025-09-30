@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Lush green tea plantations in Kerala",
+      "imageUrl": "https://images.unsplash.com/photo-1701680460149-d3884667b40b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWElMjBwbGFudGF0aW9ufGVufDB8fHx8MTc1OTIxNTE2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tea plantation"
+    },
+    {
+      "id": "challenge-1",
+      "description": "A close-up of a plant leaf with signs of pest damage",
+      "imageUrl": "https://images.unsplash.com/photo-1516705221103-22e53c6f95bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbGFudCUyMGRpc2Vhc2V8ZW58MHx8fHwxNzU5MTQ2NDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plant disease"
+    },
+    {
+      "id": "challenge-2",
+      "description": "Dry, cracked earth representing drought conditions",
+      "imageUrl": "https://images.unsplash.com/photo-1667331017426-a5d690bcbb4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkcnklMjBzb2lsfGVufDB8fHx8MTc1OTI1MjEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dry soil"
+    },
+    {
+      "id": "event-1",
+      "description": "A group of farmers gathered in a field for a workshop",
+      "imageUrl": "https://images.unsplash.com/photo-1641146494440-104636165baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYXJtZXJzJTIwbWVldGluZ3xlbnwwfHx8fDE3NTkyNTIxMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmers meeting"
+    },
+    {
+      "id": "event-2",
+      "description": "A vibrant local farmers market stall with fresh produce",
+      "imageUrl": "https://images.unsplash.com/photo-1485637701894-09ad422f6de6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtZXJzJTIwbWFya2V0fGVufDB8fHx8MTc1OTIzOTA5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmers market"
+    }
+  ]
 }

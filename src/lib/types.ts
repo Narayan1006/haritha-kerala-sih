@@ -1,0 +1,55 @@
+export type LanguageCode = "en" | "ml" | "ta" | "kn" | "tu";
+
+export type LocalizedText = {
+  [key in LanguageCode]: string;
+};
+
+export interface AppContent {
+  appName: string;
+  tagline: string;
+  nav: {
+    profile: string;
+    challenges: string;
+    learning: string;
+    marketplace: string;
+  };
+  sections: {
+    insights: string;
+    insightsDescription: string;
+    challenges: string;
+    events: string;
+  };
+  form: {
+    location: string;
+    locationPlaceholder: string;
+    season: string;
+    seasonPlaceholder: string;
+    needs: string;
+    needsPlaceholder: string;
+    button: string;
+    loading: string;
+  };
+  footer: {
+    contact: string;
+    quickLinks: string;
+  };
+}
+
+export interface Challenge {
+  id: number;
+  title: LocalizedText;
+  description: LocalizedText;
+  image: string;
+}
+
+export interface Event {
+  id: number;
+  title: LocalizedText;
+  date: LocalizedText;
+  location: LocalizedText;
+  image: string;
+}
+
+export type AllContent = {
+  [key in LanguageCode]: AppContent;
+};
