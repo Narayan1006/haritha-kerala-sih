@@ -15,6 +15,7 @@ export interface AppContent {
     challenges: string;
     learning: string;
     marketplace: string;
+    forum: string;
   };
   sections: {
     insights: string;
@@ -95,4 +96,43 @@ export interface UserPurchase {
     productName: string; // Store a snapshot of the name
     cost: number;
     purchasedAt: Timestamp;
+}
+
+// Forum Types
+export interface ForumTopic {
+    id: string;
+    title: LocalizedText;
+    description: LocalizedText;
+    postCount: number;
+    icon: string; // Icon name from lucide-react
+}
+
+export interface ForumPost {
+    id: string;
+    topicId: string;
+    authorId: string;
+    authorName: string; // Denormalized for easy display
+    authorAvatar?: string; // URL
+    title: string;
+    content: string;
+    createdAt: Timestamp;
+    replyCount: number;
+    isVerified: boolean;
+}
+
+export interface ForumComment {
+    id: string;
+    postId: string;
+    authorId: string;
+    authorName: string;
+    authorAvatar?: string;
+    content: string;
+    createdAt: Timestamp;
+    isSolution: boolean;
+}
+
+export interface UserCommunityStats {
+    posts: number;
+    solutions: number;
+    points: number;
 }

@@ -11,6 +11,7 @@ export const content: AllContent = {
       challenges: "Challenges",
       learning: "Learning",
       marketplace: "Marketplace",
+      forum: "Forum",
     },
     sections: {
       insights: "Farming Insights",
@@ -42,6 +43,7 @@ export const content: AllContent = {
       challenges: "വെല്ലുവിളികൾ",
       learning: "പഠനം",
       marketplace: "വിപണി",
+      forum: "ഫോറം",
     },
     sections: {
       insights: "കാർഷിക ഉൾക്കാഴ്ചകൾ",
@@ -73,6 +75,7 @@ export const content: AllContent = {
       challenges: "சவால்கள்",
       learning: "கற்றல்",
       marketplace: "சந்தை",
+      forum: "மன்றம்",
     },
     sections: {
       insights: "விவசாய நுண்ணறிவு",
@@ -105,6 +108,7 @@ needsPlaceholder:
       challenges: "ಸವಾಲುಗಳು",
       learning: "ಕಲಿಕೆ",
       marketplace: "ಮಾರುಕಟ್ಟೆ",
+      forum: "ವೇದಿಕೆ",
     },
     sections: {
       insights: "ಕೃಷಿ ಒಳನೋಟಗಳು",
@@ -136,6 +140,7 @@ needsPlaceholder:
       challenges: "ಸವಾಲುಲು",
       learning: "ಕಲ್ಪುನೆ",
       marketplace: "ಮಾರುಕಟ್ಟೆ",
+      forum: "ವೇದಿಕೆ",
     },
     sections: {
       insights: "ಕೃಷಿ ಮಾಹಿತಿ",
