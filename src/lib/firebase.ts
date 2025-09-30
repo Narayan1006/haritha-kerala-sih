@@ -12,16 +12,13 @@ const firebaseConfig = {
 };
 
 let app: FirebaseApp;
-let db: Firestore;
-let auth: Auth;
-
 if (!getApps().length) {
   app = initializeApp(firebaseConfig);
 } else {
   app = getApps()[0];
 }
 
-db = getFirestore(app);
-auth = getAuth(app);
+const db: Firestore = getFirestore(app);
+const auth: Auth = getAuth(app);
 
 export { app, db, auth };
