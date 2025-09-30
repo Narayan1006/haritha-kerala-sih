@@ -3,10 +3,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { Award, Edit, LogOut, UserCircle, Target } from "lucide-react";
+import { Award, Edit, LogIn, LogOut, UserCircle, Target } from "lucide-react";
 
 import SiteHeader from "@/components/site-header";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,8 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/hooks/use-auth";
+
 
 interface UserProfile {
   name: string;
@@ -38,38 +41,32 @@ const earnedBadges: any[] = [];
 export default function ProfilePage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [user, setUser] = useState<User | null>(null);
+  const { user, loading: authLoading } = useAuth();
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [profileLoading, setProfileLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-        const profileRef = doc(db, "users", currentUser.uid, "profile", "data");
-        const unsubProfile = onSnapshot(profileRef, (docSnap) => {
-          if (docSnap.exists()) {
-            setProfile(docSnap.data() as UserProfile);
-          } else {
-            console.error("Profile data not found!");
-            toast({
-              variant: "destructive",
-              title: "Error",
-              description: "Could not find your profile data.",
-            });
-          }
-          setLoading(false);
-        });
-        return () => unsubProfile();
-      } else {
-        setUser(null);
-        setProfile(null);
-        router.push("/");
-      }
-    });
-
-    return () => unsubscribe();
-  }, [router, toast]);
+    if (user) {
+      const profileRef = doc(db, "users", user.uid, "profile", "data");
+      const unsubscribe = onSnapshot(profileRef, (docSnap) => {
+        if (docSnap.exists()) {
+          setProfile(docSnap.data() as UserProfile);
+        } else {
+          console.error("Profile data not found!");
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not find your profile data.",
+          });
+        }
+        setProfileLoading(false);
+      });
+      return () => unsubscribe();
+    } else if (!authLoading) {
+      // If user is not logged in and auth check is complete
+      setProfileLoading(false);
+    }
+  }, [user, authLoading, toast]);
   
   const handleSignOut = async () => {
     try {
@@ -82,7 +79,9 @@ export default function ProfilePage() {
     }
   };
 
-  if (loading || !profile) {
+  const isLoading = authLoading || profileLoading;
+
+  if (isLoading) {
     return (
       <div className="flex min-h-screen w-full flex-col bg-background/80">
         <SiteHeader />
@@ -104,13 +103,26 @@ export default function ProfilePage() {
     );
   }
 
-  if (!user) {
+  if (!user || !profile) {
     return (
         <div className="flex min-h-screen w-full flex-col bg-background/80">
             <SiteHeader />
             <main className="flex-1 py-8 md:py-12">
                  <div className="container px-4 md:px-6 text-center">
-                    <p>Redirecting...</p>
+                    <Card className="mx-auto max-w-md">
+                        <CardHeader>
+                            <CardTitle>Access Denied</CardTitle>
+                            <CardDescription>You need to be logged in to view this page.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <Link href="/register" passHref>
+                                <Button className="w-full">
+                                    <LogIn className="mr-2"/>
+                                    Login / Register
+                                </Button>
+                            </Link>
+                        </CardContent>
+                    </Card>
                 </div>
             </main>
         </div>
@@ -200,3 +212,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
