@@ -9,6 +9,7 @@ import {
   Store,
   Leaf,
   Phone,
+  ShoppingCart,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -176,11 +177,11 @@ export default function Home() {
             >
               {t("nav.challenges")}
             </Link>
-            <Link
-              href="#"
+             <Link
+              href="/marketplace"
               className="text-sm text-muted-foreground hover:text-foreground"
             >
-              {t("footer.quickLinks")}
+              {t("nav.marketplace")}
             </Link>
           </div>
         </div>

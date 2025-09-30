@@ -27,8 +27,32 @@
     {
       "id": "event-2",
       "description": "A vibrant local farmers market stall with fresh produce",
-      "imageUrl": "https://images.unsplash.com/photo-1485637701894-09ad422f6de6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtZXJzJTIwbWFya2V0fGVufDB8fHx8MTc1OTIzOTA5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1485637701894-09ad422f9de6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtZXJzJTIwbWFya2V0fGVufDB8fHx8MTc1OTIzOTA5NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "farmers market"
+    },
+    {
+      "id": "product-seeds",
+      "description": "A collection of various organic heirloom seeds.",
+      "imageUrl": "https://images.unsplash.com/photo-1737735633629-f9ed8408a176?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxvcmdhbmljJTIwc2VlZHN8ZW58MHx8fHwxNzU5MjU3MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic seeds"
+    },
+    {
+      "id": "product-tools",
+      "description": "High-quality, durable gardening hand tools.",
+      "imageUrl": "https://images.unsplash.com/photo-1649959738550-81aa768f8c88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnYXJkZW5pbmclMjB0b29sc3xlbnwwfHx8fDE3NTkxODEyOTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gardening tools"
+    },
+    {
+      "id": "product-compost",
+      "description": "A bag of rich, organic compost fertilizer.",
+      "imageUrl": "https://images.unsplash.com/photo-1663271589031-9a1a4507cbb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21wb3N0JTIwYmFnfGVufDB8fHx8MTc1OTI1NzE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "compost bag"
+    },
+    {
+      "id": "product-sprayer",
+      "description": "An ergonomic manual pump sprayer for organic pesticides.",
+      "imageUrl": "https://images.unsplash.com/photo-1755247339969-82685c3dc761?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwdW1wJTIwc3ByYXllcnxlbnwwfHx8fDE3NTkyNTcxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pump sprayer"
     }
   ]
 }

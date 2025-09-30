@@ -73,3 +73,26 @@ export interface HeaderTag {
     color: string;
     visible: boolean;
 }
+
+// Marketplace Types
+export interface Product {
+  id: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  price: number; // in eco-coins
+  stock: number;
+  image: string; // Corresponds to an ID in placeholder-images.json
+  rating: number;
+  reviewCount: number;
+}
+
+export interface UserWallet {
+    ecoCoins: number;
+}
+
+export interface UserPurchase {
+    productId: string;
+    productName: string; // Store a snapshot of the name
+    cost: number;
+    purchasedAt: Timestamp;
+}
