@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
@@ -71,6 +70,7 @@ export default function ProfilePage() {
             setLoading(false);
         }
       } else {
+        // If no user, redirect to home and stop loading.
         router.push("/");
       }
     });
@@ -91,21 +91,38 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <>
+      <div className="flex min-h-screen w-full flex-col bg-background/80">
         <SiteHeader />
-        <div className="container py-8 px-4 md:px-6">
-            <Skeleton className="h-32 w-full" />
-            <div className="mt-8 grid gap-8 md:grid-cols-3">
-                <Skeleton className="h-64 w-full md:col-span-2" />
-                <Skeleton className="h-64 w-full" />
+        <main className="flex-1 py-8 md:py-12">
+            <div className="container px-4 md:px-6">
+                <Skeleton className="h-40 w-full" />
+                <div className="mt-8 grid gap-8 md:grid-cols-3">
+                    <div className="md:col-span-2 space-y-8">
+                        <Skeleton className="h-64 w-full" />
+                    </div>
+                    <div className="space-y-8">
+                        <Skeleton className="h-32 w-full" />
+                        <Skeleton className="h-48 w-full" />
+                    </div>
+                </div>
             </div>
-        </div>
-      </>
+        </main>
+      </div>
     );
   }
 
   if (!user || !profile) {
-    return null; // Or a more specific error/redirect component
+    // This will be briefly shown before the redirect in useEffect kicks in
+    return (
+        <div className="flex min-h-screen w-full flex-col bg-background/80">
+            <SiteHeader />
+            <main className="flex-1 py-8 md:py-12">
+                 <div className="container px-4 md:px-6 text-center">
+                    <p>Redirecting...</p>
+                </div>
+            </main>
+        </div>
+    )
   }
 
   return (
