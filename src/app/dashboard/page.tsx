@@ -77,9 +77,14 @@ export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();
   const [profile, setProfile] = React.useState<UserProfile | null>(null);
   const [profileLoading, setProfileLoading] = React.useState(true);
+  const [isClient, setIsClient] = React.useState(false);
   
   // Mock rank for now
   const rank = 3;
+  
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   React.useEffect(() => {
     if (user) {
@@ -172,34 +177,36 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="flex flex-col items-center justify-center">
                     <div className="relative h-48 w-48">
-                        <RechartsPieChart width={192} height={192}>
-                            <RechartsTooltip contentStyle={{ display: 'none' }} />
-                            <Pie
-                                data={[{ value: 100 }]}
-                                dataKey="value"
-                                cx="50%"
-                                cy="50%"
-                                innerRadius={70}
-                                outerRadius={80}
-                                fill="hsl(var(--muted))"
-                                stroke="none"
-                                startAngle={90}
-                                endAngle={-270}
-                            />
-                            <Pie
-                                data={[{ value: sustainabilityScore }]}
-                                dataKey="value"
-                                cx="50%"
-                                cy="50%"
-                                innerRadius={70}
-                                outerRadius={80}
-                                fill="hsl(var(--primary))"
-                                stroke="none"
-                                startAngle={90}
-                                endAngle={90 - (sustainabilityScore / 100) * 360}
-                                cornerRadius={5}
-                            />
-                        </RechartsPieChart>
+                        {isClient && (
+                            <RechartsPieChart width={192} height={192}>
+                                <RechartsTooltip contentStyle={{ display: 'none' }} />
+                                <Pie
+                                    data={[{ value: 100 }]}
+                                    dataKey="value"
+                                    cx="50%"
+                                    cy="50%"
+                                    innerRadius={70}
+                                    outerRadius={80}
+                                    fill="hsl(var(--muted))"
+                                    stroke="none"
+                                    startAngle={90}
+                                    endAngle={-270}
+                                />
+                                <Pie
+                                    data={[{ value: sustainabilityScore }]}
+                                    dataKey="value"
+                                    cx="50%"
+                                    cy="50%"
+                                    innerRadius={70}
+                                    outerRadius={80}
+                                    fill="hsl(var(--primary))"
+                                    stroke="none"
+                                    startAngle={90}
+                                    endAngle={90 - (sustainabilityScore / 100) * 360}
+                                    cornerRadius={5}
+                                />
+                            </RechartsPieChart>
+                        )}
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
                             <span className="text-5xl font-bold text-primary">{sustainabilityScore}</span>
                             <span className="text-sm text-muted-foreground">/ 100</span>
@@ -277,14 +284,16 @@ export default function DashboardPage() {
                         </CardHeader>
                         <CardContent>
                             <div className="h-64 w-full">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart data={analyticsData.practiceAdoption}>
-                                        <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                                        <RechartsTooltip cursor={{ fill: 'hsl(var(--muted))' }} contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }}/>
-                                        <Bar dataKey="value" radius={[4, 4, 0, 0]} />
-                                    </BarChart>
-                                </ResponsiveContainer>
+                                {isClient && (
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <BarChart data={analyticsData.practiceAdoption}>
+                                            <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                                            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                                            <RechartsTooltip cursor={{ fill: 'hsl(var(--muted))' }} contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }}/>
+                                            <Bar dataKey="value" radius={[4, 4, 0, 0]} />
+                                        </BarChart>
+                                    </ResponsiveContainer>
+                                )}
                             </div>
                         </CardContent>
                     </Card>
@@ -342,5 +351,7 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
 
     
