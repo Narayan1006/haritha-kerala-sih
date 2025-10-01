@@ -22,12 +22,12 @@ export default function SiteHeader() {
   const { user } = useAuth();
 
   const navItems = [
+    { href: "/#learning", label: t("nav.learning") },
+    { href: "/challenges", label: t("nav.challenges") },
+    { href: "/forums", label: t("nav.forum") },
+    { href: "/marketplace", label: t("nav.marketplace") },
     { href: "/dashboard", label: t("nav.dashboard") },
     { href: "/alerts", label: t("nav.alerts") },
-    { href: "/challenges", label: t("nav.challenges") },
-    { href: "/marketplace", label: t("nav.marketplace") },
-    { href: "/forums", label: t("nav.forum") },
-    { href: "/#learning", label: t("nav.learning") },
   ];
 
   return (
