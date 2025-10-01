@@ -170,7 +170,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <CrilorLogo />
             <span className="font-headline text-lg font-bold">
-              
+              {t("appName")}
             </span>
           </div>
           <div className="flex items-center gap-4">
