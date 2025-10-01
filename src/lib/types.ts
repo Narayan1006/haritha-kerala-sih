@@ -212,3 +212,16 @@ export interface Alert {
 export interface UserSubscriptions {
     [key: string]: boolean; // e.g. { subsidy: true, weather: false }
 }
+
+// User Profile
+export interface UserProfile {
+  name: string;
+  email: string;
+  location: string;
+  mainCrops: string;
+  farmSize: string;
+  sustainabilityScore: number;
+  role?: 'admin';
+}
+
+    

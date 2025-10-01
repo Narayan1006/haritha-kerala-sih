@@ -32,6 +32,7 @@ interface UserProfile {
   mainCrops: string;
   farmSize: string;
   sustainabilityScore: number;
+  role?: 'admin';
 }
 
 const activeChallenges: any[] = [];
@@ -259,6 +260,7 @@ export default function ProfilePage() {
                   )}
                 </CardContent>
               </Card>
+              {profile.role === 'admin' && (
                  <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
@@ -272,6 +274,7 @@ export default function ProfilePage() {
                         </Button>
                     </CardContent>
                  </Card>
+              )}
             </div>
 
             <div className="space-y-8">
@@ -310,3 +313,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
