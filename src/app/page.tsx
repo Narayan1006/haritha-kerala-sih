@@ -22,13 +22,13 @@ import {
 } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
 import { challenges, events } from "@/lib/data";
-import { FarmingTipsGenerator } from "@/components/farming-tips-generator";
+import { FarmingInsights } from "@/components/farming-insights";
 import SiteHeader from "@/components/site-header";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Separator } from "@/components/ui/separator";
 
 const KeralaGovIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="h-6 w-6 text-primary">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="h-8 w-8 text-primary">
       <path
         fill="currentColor"
         d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm158.6 356.6l-26.2-26.2c0 0-25.5 22.5-49.8 22.5s-46.7-22.5-46.7-48.3 22.4-48.3 46.7-48.3c24.3 0 49.8 22.5 49.8 22.5l26.2-26.2c0 0-32.8-31.5-76-31.5-43.2 0-78.2 35.8-78.2 79.8s35 79.8 78.2 79.8c43.2 0 76-31.4 76-31.4zm-153.8-217.2c2.6-39.7-26.2-73.4-64.2-73.4-38 0-66.8 33.7-64.2 73.4L98.6 304c-2.6 39.7 26.2 73.4 64.2 73.4 38 0 66.8-33.7 64.2-73.4l-26.2-164.6z"
@@ -75,7 +75,7 @@ export default function Home() {
 
         <section id="learning" className="bg-background/80 py-12 md:py-16">
           <div className="container px-4 md:px-6">
-             <FarmingTipsGenerator />
+             <FarmingInsights />
           </div>
         </section>
 

@@ -171,3 +171,12 @@ export interface UserCommunityStats {
     solutions: number;
     points: number;
 }
+
+// Farming Insights
+export interface SmartTip {
+    id: number;
+    icon: string;
+    title: LocalizedText;
+    description: LocalizedText;
+    link: string;
+}
