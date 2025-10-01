@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { LanguageProvider } from '@/hooks/use-language';
 import { AuthProvider } from '@/hooks/use-auth';
+import ChatWidget from '@/components/chat-widget';
 
 export const metadata: Metadata = {
   title: 'Haritha Kerala',
@@ -29,6 +30,7 @@ export default function RootLayout({
         <AuthProvider>
           <LanguageProvider>
             {children}
+            <ChatWidget />
             <Toaster />
           </LanguageProvider>
         </AuthProvider>

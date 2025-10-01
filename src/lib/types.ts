@@ -72,6 +72,13 @@ export interface AppContent {
         },
     },
   },
+  chat: {
+    title: string;
+    placeholder: string;
+    greeting: string;
+    faqReply: string;
+    expertFallback: string;
+  }
 }
 
 export interface Challenge {
@@ -179,4 +186,12 @@ export interface SmartTip {
     title: LocalizedText;
     description: LocalizedText;
     link: string;
+}
+
+// Chat Types
+export interface ChatMessage {
+    id: number;
+    sender: 'user' | 'bot';
+    text: string;
+    isVerified?: boolean;
 }
