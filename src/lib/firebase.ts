@@ -1,6 +1,6 @@
 
 import { initializeApp, getApps, FirebaseApp } from "firebase/app";
-import { getFirestore, Firestore } from "firebase/firestore";
+import { getFirestore, Firestore, enableIndexedDbPersistence } from "firebase/firestore";
 import { getAuth, Auth } from "firebase/auth";
 
 const firebaseConfig = {
@@ -21,5 +21,17 @@ if (!getApps().length) {
 
 const db: Firestore = getFirestore(app);
 const auth: Auth = getAuth(app);
+
+// Enable Firestore offline persistence
+enableIndexedDbPersistence(db)
+  .then(() => console.log("Firestore offline persistence enabled."))
+  .catch((err) => {
+    if (err.code === 'failed-precondition') {
+      console.warn('Firestore offline persistence failed: Multiple tabs open. Persistence will be enabled only in the first tab.');
+    } else if (err.code === 'unimplemented') {
+      console.warn('Firestore offline persistence is not supported in this browser.');
+    }
+  });
+
 
 export { app, db, auth };
