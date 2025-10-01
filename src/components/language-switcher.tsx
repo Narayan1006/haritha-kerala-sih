@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Globe } from "lucide-react";
@@ -14,6 +15,7 @@ import type { LanguageCode } from "@/lib/types";
 
 const languages: { code: LanguageCode; name: string }[] = [
   { code: "en", name: "English" },
+  { code: "hi", name: "हिन्दी" },
   { code: "ml", name: "മലയാളം" },
   { code: "ta", name: "தமிழ்" },
   { code: "kn", name: "ಕನ್ನಡ" },

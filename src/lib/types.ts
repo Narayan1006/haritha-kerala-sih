@@ -1,10 +1,10 @@
 
 import type { Timestamp } from "firebase/firestore";
 
-export type LanguageCode = "en" | "ml" | "ta" | "kn" | "tu";
+export type LanguageCode = "en" | "ml" | "ta" | "kn" | "tu" | "hi";
 
 export type LocalizedText = {
-  [key in LanguageCode]: string;
+  [key in LanguageCode]?: string;
 };
 
 export interface AppContent {
@@ -100,7 +100,7 @@ export interface Event {
 }
 
 export type AllContent = {
-  [key in LanguageCode]: AppContent;
+  [key in LanguageCode]?: AppContent;
 };
 
 export interface HeaderTag {
