@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { collection, query, onSnapshot, doc, orderBy } from "firebase/firestore";
+import { collection, query, onSnapshot, doc, orderBy, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/hooks/use-auth";
 import type { ForumPost, ForumComment } from "@/lib/types";
