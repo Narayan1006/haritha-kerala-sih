@@ -27,6 +27,19 @@ import SiteHeader from "@/components/site-header";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Separator } from "@/components/ui/separator";
 
+const KeralaGovIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="h-6 w-6 text-primary">
+      <path
+        fill="currentColor"
+        d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm158.6 356.6l-26.2-26.2c0 0-25.5 22.5-49.8 22.5s-46.7-22.5-46.7-48.3 22.4-48.3 46.7-48.3c24.3 0 49.8 22.5 49.8 22.5l26.2-26.2c0 0-32.8-31.5-76-31.5-43.2 0-78.2 35.8-78.2 79.8s35 79.8 78.2 79.8c43.2 0 76-31.4 76-31.4zm-153.8-217.2c2.6-39.7-26.2-73.4-64.2-73.4-38 0-66.8 33.7-64.2 73.4L98.6 304c-2.6 39.7 26.2 73.4 64.2 73.4 38 0 66.8-33.7 64.2-73.4l-26.2-164.6z"
+      />
+      <path
+        fill="currentColor"
+        d="M162.8 174.9c-1.3 19.8 13.1 36.7 32.1 36.7 19 0 33.4-16.9 32.1-36.7l13.1-82.3c-13.9-8.4-30.3-13.4-48-13.4s-34.1 5-48 13.4l18.7 82.3z"
+      />
+    </svg>
+);
+
 export default function Home() {
   const { language, t } = useLanguage();
 
@@ -153,7 +166,7 @@ export default function Home() {
       <footer className="border-t bg-card text-card-foreground">
         <div className="container flex flex-col items-center justify-between gap-4 px-4 py-8 md:flex-row md:px-6">
           <div className="flex items-center gap-2">
-            <Leaf className="h-6 w-6 text-primary" />
+            <KeralaGovIcon />
             <span className="font-headline text-lg font-bold">
               {t("appName")}
             </span>
