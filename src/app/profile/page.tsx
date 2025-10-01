@@ -7,7 +7,7 @@ import Link from "next/link";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { doc, onSnapshot, writeBatch } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { Award, Edit, LogIn, LogOut, UserCircle, Target, Database } from "lucide-react";
+import { Award, Edit, LogIn, LogOut, Target, Database } from "lucide-react";
 
 import SiteHeader from "@/components/site-header";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,14 @@ interface UserProfile {
 
 const activeChallenges: any[] = [];
 const earnedBadges: any[] = [];
+
+const UserProfileIcon = () => (
+    <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-muted-foreground">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="8"/>
+        <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="8"/>
+        <circle cx="50" cy="50" r="15" stroke="currentColor" strokeWidth="8"/>
+    </svg>
+)
 
 
 export default function ProfilePage() {
@@ -222,7 +230,7 @@ export default function ProfilePage() {
         <div className="container px-4 md:px-6">
           <Card className="overflow-hidden">
             <CardContent className="p-6 flex flex-col sm:flex-row items-center gap-6">
-                <UserCircle className="h-24 w-24 text-muted-foreground" />
+                <UserProfileIcon />
                 <div className="flex-grow text-center sm:text-left">
                     <h1 className="text-3xl font-bold font-headline">{profile.name}</h1>
                     <p className="text-muted-foreground">{profile.location}</p>
@@ -313,5 +321,7 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
 
     
