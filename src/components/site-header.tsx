@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Menu, User } from "lucide-react";
+import { Menu, User, Megaphone } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/hooks/use-language";
 import { useHeaderTags } from "@/hooks/use-header-tags";
@@ -37,6 +37,7 @@ export default function SiteHeader() {
 
   const navItems = [
     { href: "/dashboard", label: t("nav.dashboard") },
+    { href: "/alerts", label: t("nav.alerts") },
     { href: "/challenges", label: t("nav.challenges") },
     { href: "/marketplace", label: t("nav.marketplace") },
     { href: "/forums", label: t("nav.forum") },

@@ -135,6 +135,24 @@ export default function ProfilePage() {
             batch.set(ref, c);
         });
 
+        // Alerts
+        const alerts = [
+            { id: 'alert-001', type: 'subsidy', issuedAt: new Date(), title: { en: 'New Subsidy for Organic Seeds', ml: 'ജൈവ വിത്തുകൾക്ക് പുതിയ സബ്സിഡി', hi: 'जैविक बीजों के लिए नई सब्सिडी' }, description: { en: 'The government has announced a 50% subsidy on certified organic seeds for paddy cultivation.', ml: 'നെൽകൃഷിക്കായി സാക്ഷ്യപ്പെടുത്തിയ ജൈവ വിത്തുകൾക്ക് 50% സബ്സിഡി സർക്കാർ പ്രഖ്യാപിച്ചു.', hi: 'सरकार ने धान की खेती के लिए प्रमाणित जैविक बीजों पर 50% सब्सिडी की घोषणा की है।' }, url: '#' },
+            { id: 'alert-002', type: 'weather', issuedAt: new Date(new Date().setDate(new Date().getDate() - 1)), title: { en: 'Heavy Rainfall Warning', ml: 'ശക്തമായ മഴ മുന്നറിയിപ്പ്', hi: 'भारी वर्षा की चेतावनी' }, description: { en: 'Heavy rainfall is expected in the central districts for the next 48 hours. Please take necessary precautions for your crops.', ml: 'അടുത്ത 48 മണിക്കൂറിനുള്ളിൽ മധ്യ ജില്ലകളിൽ ശക്തമായ മഴയ്ക്ക് സാധ്യതയുണ്ട്. നിങ്ങളുടെ വിളകൾക്ക് ആവശ്യമായ മുൻകരുതലുകൾ എടുക്കുക.', hi: 'अगले 48 घंटों तक मध्य जिलों में भारी वर्षा की उम्मीद है। कृपया अपनी फसलों के लिए आवश्यक सावधानियां बरतें।' } },
+            { id: 'alert-003', type: 'training', issuedAt: new Date(new Date().setDate(new Date().getDate() - 3)), title: { en: 'Free Training on Drip Irrigation', ml: 'തുള്ളിനനയിൽ സൗജന്യ പരിശീലനം', hi: 'ड्रिप सिंचाई पर मुफ्त प्रशिक्षण' }, description: { en: 'A free training program on setting up and maintaining drip irrigation systems will be held next week.', ml: 'തുള്ളിനന സംവിധാനങ്ങൾ സ്ഥാപിക്കുന്നതിനും പരിപാലിക്കുന്നതിനും സൗജന്യ പരിശീലന പരിപാടി അടുത്ത ആഴ്ച നടക്കും.', hi: 'ड्रिप सिंचाई प्रणाली स्थापित करने और बनाए रखने पर एक मुफ्त प्रशिक्षण कार्यक्रम अगले सप्ताह आयोजित किया जाएगा।' }, url: '#' },
+        ];
+        alerts.forEach(a => {
+            const ref = doc(db, 'alerts', a.id);
+            batch.set(ref, a);
+        });
+
+        // User Subscriptions (for the logged-in user if they exist)
+        if(user) {
+            const subRef = doc(db, 'users', user.uid, 'subscriptions', 'data');
+            batch.set(subRef, { subsidy: true, weather: true, training: false, disaster: true });
+        }
+
+
         await batch.commit();
         toast({ title: "Success!", description: "Sample data has been added to your database." });
 

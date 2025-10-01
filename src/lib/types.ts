@@ -17,6 +17,7 @@ export interface AppContent {
     marketplace: string;
     forum: string;
     dashboard: string;
+    alerts: string;
   };
   sections: {
     insights: string;
@@ -194,4 +195,20 @@ export interface ChatMessage {
     sender: 'user' | 'bot';
     text: string;
     isVerified?: boolean;
+}
+
+// Alerts Types
+export type AlertType = 'subsidy' | 'training' | 'weather' | 'disaster';
+
+export interface Alert {
+    id: string;
+    type: AlertType;
+    title: LocalizedText;
+    description: LocalizedText;
+    issuedAt: Timestamp;
+    url?: string;
+}
+
+export interface UserSubscriptions {
+    [key: string]: boolean; // e.g. { subsidy: true, weather: false }
 }

@@ -13,6 +13,7 @@ export const content: AllContent = {
       marketplace: "Marketplace",
       forum: "Forum",
       dashboard: "Dashboard",
+      alerts: "Alerts",
     },
     sections: {
       insights: "Farming Insights",
@@ -87,6 +88,7 @@ export const content: AllContent = {
       marketplace: "बाज़ार",
       forum: "मंच",
       dashboard: "डैशबोर्ड",
+      alerts: "अलर्ट",
     },
     sections: {
       insights: "खेती की जानकारी",
@@ -160,6 +162,7 @@ export const content: AllContent = {
       marketplace: "വിപണി",
       forum: "ഫോറം",
       dashboard: "ഡാഷ്ബോർഡ്",
+      alerts: "അലേർട്ടുകൾ",
     },
     sections: {
       insights: "കാർഷിക ഉൾക്കാഴ്ചകൾ",
@@ -234,6 +237,7 @@ export const content: AllContent = {
       marketplace: "சந்தை",
       forum: "மன்றம்",
       dashboard: "டாஷ்போர்டு",
+      alerts: "விழிப்பூட்டல்கள்",
     },
     sections: {
       insights: "விவசாய நுண்ணறிவு",
@@ -309,6 +313,7 @@ needsPlaceholder:
       marketplace: "ಮಾರುಕಟ್ಟೆ",
       forum: "ವೇದಿಕೆ",
       dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      alerts: "ಎಚ್ಚರಿಕೆಗಳು",
     },
     sections: {
       insights: "ಕೃಷಿ ಒಳನೋಟಗಳು",
@@ -383,6 +388,7 @@ needsPlaceholder:
       marketplace: "ಮಾರುಕಟ್ಟೆ",
       forum: "ವೇದಿಕೆ",
       dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      alerts: "ಎಚ್ಚರಿಕೆಲು",
     },
     sections: {
       insights: "ಕೃಷಿ ಮಾಹಿತಿ",
@@ -618,3 +624,4 @@ export const smartTips: SmartTip[] = [
     link: "/forums/crop-management/post-002"
   }
 ];
+
